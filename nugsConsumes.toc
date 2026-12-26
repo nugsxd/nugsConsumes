@@ -1,0 +1,29 @@
+## Interface: 120107, 16001
+## Title: nugsConsumes
+## Category: nugsAddons
+## Notes: Your raid consumables at a glance.|nA button for each consumable you still need - elixirs, flask, food, poisons or weapon oils - showing how many you carry. Click one to use it; it disappears once the buff is up.|nRetail: flask, food, augment rune, weapon oil and the class buffs your group can give. Forever: a list for every class and spec, chosen by your talents, and all of them editable.|nCreated by nugs.
+## Author: nugs
+## Version: 0.9.0
+## IconTexture: Interface\AddOns\nugsConsumes\icon
+## SavedVariables: nugsConsumesDB
+## X-Author: nugs
+## X-Copyright: Copyright (c) 2026 nugs. All Rights Reserved.
+## X-License: All Rights Reserved
+## X-Category: Raid
+## X-Curse-Project-ID: 1906848
+
+# NOTE: Retail and WoW Forever. DataRetail.lua holds the retail list (and decides the client); Data.lua the Forever lists per spec, and Spec.lua picks the one to use.
+
+nugsMove.lua
+nugsHide.lua
+nugsUI.lua
+DataRetail.lua
+Data.lua
+Spec.lua
+Edits.lua
+Core.lua
+Options.lua
+Editor.lua
+
+# NOTE: Bindings.xml is deliberately NOT listed here - the client loads it by name,
+# and listing it makes it parse twice ("Unrecognized XML: Binding").
