@@ -834,6 +834,67 @@ function NC.Update()
     NC.done, NC.total = done, #active
 end
 
+-- For nugsRaidReady, which says so when you walk into a dungeon or raid: what the row
+-- shows as needed right now, { label, left, none } each. `left` is the seconds on a buff
+-- running out, `none` that there is nothing in the bags for it. nil when there is no
+-- saying: in combat, or anywhere the row is set not to show.
+function NC.Needed()
+    if not row or InCombatLockdown() or not NC.WantShown() then return nil end
+    NC.Update()
+    local out = {}
+    for i, cat in ipairs(active) do
+        local b = buttons[i]
+        if b.needed then
+            out[#out + 1] = {
+                label = cat.label, left = b.left,
+                none = not (cat.raidBuff or cat.spellBuff) and NC.BestInBags(cat) == nil,
+            }
+        end
+    end
+    return out
+end
+
+-- "Where is it?": pulses a light around the buttons for a few seconds. A frame of its own
+-- over the row, as the row is secure and this is not.
+local light
+function NC.PointOut()
+    local first, last
+    for i = 1, #active do
+        if buttons[i].needed then
+            first = first or buttons[i]
+            last = buttons[i]
+        end
+    end
+    if not (first and row:IsVisible()) then return false end
+    if not light then
+        light = CreateFrame("Frame", "nugsConsumesLight", UIParent)
+        light:SetFrameStrata("HIGH")
+        local r, g, b = unpack(NC.C.accent)
+        local fill = light:CreateTexture(nil, "BACKGROUND")
+        fill:SetAllPoints()
+        fill:SetColorTexture(r, g, b, 0.22)
+        for _, side in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" },
+                                { "TOPLEFT", "BOTTOMLEFT" }, { "TOPRIGHT", "BOTTOMRIGHT" } }) do
+            local edge = light:CreateTexture(nil, "BORDER")
+            edge:SetPoint(side[1]); edge:SetPoint(side[2])
+            edge:SetSize(3, 3)
+            edge:SetColorTexture(r, g, b, 1)
+        end
+        light:SetScript("OnUpdate", function(self, dt)
+            self.t = self.t + dt
+            if self.t >= 4 or not row:IsVisible() then self:Hide() return end
+            self:SetAlpha(math.abs(math.cos(self.t * math.pi)))
+        end)
+    end
+    light.t = 0
+    light:SetAlpha(1)
+    light:ClearAllPoints()
+    light:SetPoint("TOPLEFT", first, "TOPLEFT", -10, 10)
+    light:SetPoint("BOTTOMRIGHT", last, "BOTTOMRIGHT", 10, -10)
+    light:Show()
+    return true
+end
+
 -- Does the "show when" choice cover where the player is now?
 -- IsInInstance's type: "party", "raid", "pvp" (battleground), "arena", "none", ...
 function NC.WantShown()
@@ -996,6 +1057,9 @@ local function RegisterSuite()
         Open    = function() NC.OpenOptions() end,
         GetDB   = function() return NC.db, NC.defaults end,
         exclude = { itemIDs = true, pick = true },
+        -- nugsRaidReady asks these.
+        Needed   = function() return NC.Needed() end,
+        PointOut = function() return NC.PointOut() end,
     }
 end
 

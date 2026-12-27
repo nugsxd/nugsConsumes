@@ -60,4 +60,6 @@ stones and oils. It follows your talents, or you can pick a list yourself.
   the row only checks class buffs, rather than telling you something is missing when it
   can't see it. Use it before the key goes in.
 - **Feasts are left out on purpose,** so a click never puts one down by surprise.
+- **Forget to look?** With nugsRaidReady installed, you're told when you walk into a dungeon
+  or raid with something still needed.
 - Part of the nugs family. **nugsSuite** is recommended but never required.

@@ -1,5 +1,11 @@
 # nugsConsumes changelog
 
+## 0.9.1
+
+- **Works with nugsRaidReady.** From its 0.38.0, nugsRaidReady tells you when you walk into a
+  dungeon or raid with consumables still needed, and can point to where these buttons are.
+- Fixed an error that could come up as a window closed under your mouse.
+
 ## 0.9.0
 
 - **First public release.** A button for each raid consumable you still need, with how many
