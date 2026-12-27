@@ -1009,8 +1009,7 @@ local function Build()
     BuildActive()
     Layout()
     if NC.InstallMove then
-        NC.InstallMove(row, {
-            label = "the consumables row", handle = handle, onEnd = SavePos,
+        NC.InstallMove(row, { handle = handle, onEnd = SavePos,
             mouse = false,   -- only the handle takes the mouse; the gaps click through
             canMove = function() return not NC.db.locked end,
         })
@@ -1183,7 +1182,7 @@ SlashCmdList.NUGSCONSUMES = function(msg)
         NC.ToggleEditor()
         return
     end
-    if InCombatLockdown() and msg ~= "buffs" and msg ~= "spec" and msg ~= "lock" and msg ~= "unlock" then
+    if InCombatLockdown() and msg ~= "lock" and msg ~= "unlock" then
         NC.Print("not in combat - try again after.")
         return
     end
@@ -1193,30 +1192,9 @@ SlashCmdList.NUGSCONSUMES = function(msg)
         NC.db.point = nil
         NC.PlaceRow()
         NC.Print("moved back to the top of the screen.")
-    elseif msg == "spec" then
-        -- For checking Spec.lua: the points read, and the list they led to.
-        local key, how = NC.ListKey()
-        local points = {}
-        for _, tree in ipairs(NC.TalentTrees() or {}) do
-            points[#points + 1] = ("%s %d"):format(tostring(tree.name), tree.spent)
-        end
-        NC.Print(("list: %s (%s).  Talents: %s."):format(NC.ListLabel(key), how,
-            #points > 0 and table.concat(points, ", ") or "not readable"))
-    elseif msg == "buffs" then
-        -- For fixing Data.lua: what the client calls every buff that is up now.
-        if InCombatLockdown() then NC.Print("buffs can't be listed in combat.") return end
-        local n = 0
-        for i = 1, 60 do
-            local aura = C_UnitAuras.GetAuraDataByIndex and C_UnitAuras.GetAuraDataByIndex("player", i, "HELPFUL")
-            if not aura then break end
-            n = n + 1
-            print(("  %s  (%s)"):format(tostring(Plain(aura.name) or "?"), tostring(Plain(aura.spellId) or "?")))
-        end
-        NC.Print(("%d buffs."):format(n))
     else
         NC.Print("/ncons - options: where it shows, and locking.  /ncons edit - change the lists.")
         NC.Print("/ncons lock | unlock - lock hides the title too (or right-click the title).")
-        NC.Print("/ncons reset - move it back.  /ncons buffs - list your buffs and their ids.")
-        NC.Print("/ncons spec - which list you have, and why.")
+        NC.Print("/ncons reset - move it back.")
     end
 end

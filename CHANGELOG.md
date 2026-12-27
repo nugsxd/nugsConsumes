@@ -1,5 +1,10 @@
 # nugsConsumes changelog
 
+## 0.9.2
+
+- Two troubleshooting commands, `spec` and `buffs`, are gone. The settings window shows which
+  list you're on.
+
 ## 0.9.1
 
 - **Works with nugsRaidReady.** From its 0.38.0, nugsRaidReady tells you when you walk into a
