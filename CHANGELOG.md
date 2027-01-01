@@ -1,5 +1,10 @@
 # nugsConsumes changelog
 
+## 0.9.3
+
+- Guarded the class buff reminders against an error that could come up in keystones and
+  boss fights, where the game can hide other players' classes.
+
 ## 0.9.2
 
 - Two troubleshooting commands, `spec` and `buffs`, are gone. The settings window shows which

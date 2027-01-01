@@ -400,10 +400,16 @@ local function GroupUnits()
     return out
 end
 
+-- Who somebody is can be withheld where buffs are, and a withheld answer may not even be
+-- compared: an unreadable class is nobody's, and an unreadable unit is not you.
+local function IsYou(unit)
+    return unit == "player" or Plain(UnitIsUnit(unit, "player")) == true
+end
+
 local function UnitHasBuff(unit, auras)
     for _, id in ipairs(auras) do
         local ok, aura
-        if UnitIsUnit(unit, "player") then
+        if IsYou(unit) then
             ok, aura = pcall(C_UnitAuras.GetPlayerAuraBySpellID, id)
         else
             ok, aura = pcall(C_UnitAuras.GetUnitAuraBySpellID, unit, id)
@@ -426,7 +432,7 @@ function NC.RaidBuffStatus(cat)
     for _, unit in ipairs(GroupUnits()) do
         if UnitExists(unit) then
             local _, class = UnitClass(unit)
-            if class == rb.class and not UnitIsUnit(unit, "player") and UnitIsConnected(unit) then
+            if Plain(class) == rb.class and not IsYou(unit) and UnitIsConnected(unit) then
                 out.present = true
             end
             -- Visible: near enough for the client to know its buffs at all.

@@ -3,7 +3,7 @@
 ## Category: nugsAddons
 ## Notes: Your raid consumables at a glance.|nA button for each consumable you still need - elixirs, flask, food, poisons or weapon oils - showing how many you carry. Click one to use it; it disappears once the buff is up.|nRetail: flask, food, augment rune, weapon oil and the class buffs your group can give. Forever: a list for every class and spec, chosen by your talents, and all of them editable.|nCreated by nugs.
 ## Author: nugs
-## Version: 0.9.2
+## Version: 0.9.3
 ## IconTexture: Interface\AddOns\nugsConsumes\icon
 ## SavedVariables: nugsConsumesDB
 ## X-Author: nugs
